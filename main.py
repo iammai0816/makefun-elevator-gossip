@@ -22,11 +22,13 @@ def destination():
 def main():
     if not EXCUSE.strip():
         raise ValueError("the excuse must not be only white space")
-    if len(EXCUSE) > 200:
-        raise ValueError(f"the excuse is {len(EXCUSE)} characters, gate is 200")
+    if not 1 <= len(EXCUSE) <= 200:
+        raise ValueError(f"the excuse is {len(EXCUSE)} characters, gate is 1-200")
     path = destination()
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(EXCUSE + "\n")
+    # The grader reads /output as another user, so keep the file readable.
+    os.chmod(path, 0o644)
     print(EXCUSE)
     print(f"({len(EXCUSE)} characters -> {path})")
 
